@@ -1,5 +1,5 @@
 <%- include ('partials/_user-header') %>
-    
+
 <script>
     function confirmDeletion(event) {
         if (!confirm("¿Estás seguro querer cambiar los datos de su cuenta?")) {
@@ -10,10 +10,10 @@
 
 <form action="/user/edit/<%= user.id %>" onsubmit="confirmDeletion(event)"  method="POST" class="max-w-sm mx-auto">
     <% if (updated) { %>
-       <div class="bg-green-100 border mb-5 border-green-400 text-green-700 px-4 py-3 rounded relative mt-5" role="alert">
-           <span class="block sm:inline">Los datos de su cuenta han sido actualizados correctamente.</span>
-       </div>
-   <% } %>
+        <div class="bg-green-100 border mb-5 border-green-400 text-green-700 px-4 py-3 rounded relative mt-5" role="alert">
+            <span class="block sm:inline">Los datos de su cuenta han sido actualizados correctamente.</span>
+        </div>
+    <% } %>
     <div class="mt-8">
         <img src="/images/profile.jpg" alt="user" class="mx-auto w-48 h-48 rounded-full" />
     </div>
@@ -36,6 +36,5 @@
         <button type="submit" class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded">Cambiar datos</button>
     </div>
 </form>
-
 
 <%- include ('partials/_footer') %>

@@ -12,7 +12,7 @@
     <div class="flex justify-center mt-8 mb-5">
         <h1 class="text-center text-xl">Editar viaje</h1>
     </div>
-     <div class="mb-5">
+    <div class="mb-5">
         <label for="fecha" class="block mb-2 text-sm font-medium text-gray-900">Fecha</label>
         <input type="date" id="fecha" name="fecha" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 " required value="<%= trip.fecha.toISOString().slice(0, 10) %>"/>
     </div>
@@ -27,18 +27,18 @@
     <div class="mb-5">
         <label for="chiva" class="block mb-2 text-sm font-medium text-gray-900">Chiva</label>
         <select id="chiva" name="chiva"
-        <% if ('message' in data && data.message === 'chiva') { %>
-            class="bg-gray-50 border border-red-300 text-gray-900 text-sm rounded-lg focus:ring-red-500 focus:border-red-500 block w-full p-2.5 " required>
-        <% } else { %>
-            class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 " required>
-        <% } %>
+            <% if ('message' in data && data.message === 'chiva') { %>
+                class="bg-gray-50 border border-red-300 text-gray-900 text-sm rounded-lg focus:ring-red-500 focus:border-red-500 block w-full p-2.5 " required>
+            <% } else { %>
+                class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 " required>
+            <% } %>
             <option value="" disabled selected>Seleccione un chiva</option>
             <% chivas.forEach(chiva => { %>
-               <% if (chiva.estado === 'disponible') { %>
-                <option value="<%= chiva.id %>"
-                    <% if (chiva.id === trip.chiva) { %>
-                        selected
-                    <% } %>
+                <% if (chiva.estado === 'disponible') { %>
+                    <option value="<%= chiva.id %>"
+                        <% if (chiva.id === trip.chiva) { %>
+                            selected
+                        <% } %>
                     ><%= chiva.matricula %></option>
                 <% } %>
             <% }) %>
@@ -70,6 +70,4 @@
     dateInput.setAttribute('min', today);
 </script>
 
-
 <%- include ('partials/_footer') %>
-  

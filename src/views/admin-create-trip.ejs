@@ -4,9 +4,9 @@
     <div class="flex justify-center mt-8 mb-5">
         <h1 class="text-center text-xl">Agregar nuevo viaje</h1>
     </div>
-     <div class="mb-5">
+    <div class="mb-5">
         <label for="fecha" class="block mb-2 text-sm font-medium text-gray-900">Fecha</label>
-        <input type="date" id="fecha" name="fecha" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 " required 
+        <input type="date" id="fecha" name="fecha" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 " required
         <% if ('fecha' in data) { %> value="<%= data.fecha %>" <% } %> />
     </div>
     <div class="mb-5">
@@ -16,23 +16,23 @@
     </div>
     <div class="mb-5">
         <label for="duracion" class="block mb-2 text-sm font-medium text-gray-900">Duración en horas</label>
-        <input type="number" min="1" max="12" id="duracion" name="duracion" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 " required 
+        <input type="number" min="1" max="12" id="duracion" name="duracion" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 " required
         <% if ('duracion' in data) { %> value="<%= data.duracion %>" <% } %> />
     </div>
-     <div class="mb-5">
+    <div class="mb-5">
         <label for="chiva" class="block mb-2 text-sm font-medium text-gray-900">Chiva</label>
         <select id="chiva" name="chiva"
-        <% if ('message' in data && data.message === 'chiva') { %>
-            class="bg-gray-50 border border-red-300 text-gray-900 text-sm rounded-lg focus:ring-red-500 focus:border-red-500 block w-full p-2.5 " required>
-        <% } else { %>
-            class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 " required>
-        <% } %>
+            <% if ('message' in data && data.message === 'chiva') { %>
+                class="bg-gray-50 border border-red-300 text-gray-900 text-sm rounded-lg focus:ring-red-500 focus:border-red-500 block w-full p-2.5 " required>
+            <% } else { %>
+                class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 " required>
+            <% } %>
             <option value="" disabled selected>Seleccione un chiva</option>
             <% chivas.forEach(chiva => { %>
-               <% if (chiva.estado === 'disponible') { %>
-                <option value="<%= chiva.id %>">
-                    <%= chiva.matricula %>
-                </option>
+                <% if (chiva.estado === 'disponible') { %>
+                    <option value="<%= chiva.id %>">
+                        <%= chiva.matricula %>
+                    </option>
                 <% } %>
             <% }) %>
         </select>
@@ -42,7 +42,7 @@
     </div>
     <div class="mb-5">
         <label for="origen" class="block mb-2 text-sm font-medium text-gray-900">Origen</label>
-        <input type="text" id="origen" name="origen" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 " required 
+        <input type="text" id="origen" name="origen" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 " required
         <% if ('origen' in data) { %> value="<%= data.origen %>" <% } %> />
     </div>
     <div class="mb-5">
@@ -66,4 +66,3 @@
 </script>
 
 <%- include ('partials/_footer') %>
-  
