@@ -1,99 +1,162 @@
-# App Chivas — Sistema de Reservas de Viajes
-
-> *Full-stack ticket booking system for intercity "chivas" (traditional Colombian buses), with role-based access, trip/fleet management, and a complete purchase–cancellation–refund flow.*
+# Chivas Ticket Booking: trip reservations with conflict-free scheduling
 
 ![Node.js](https://img.shields.io/badge/Node.js-339933?style=flat&logo=node.js&logoColor=white)
+![Express](https://img.shields.io/badge/Express-000000?style=flat&logo=express&logoColor=white)
 ![EJS](https://img.shields.io/badge/EJS-B4CA65?style=flat&logo=ejs&logoColor=black)
 ![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=flat&logo=mysql&logoColor=white)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=flat&logo=tailwind-css&logoColor=white)
 ![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat)
 
-Proyecto realizado para la materia de **Ingeniería de Requisitos** de la Universidad Nacional de Colombia. Es una aplicación web que permite administrar y comprar tiquetes de viajes en chivas, con dos perfiles diferenciados: administrador y usuario.
+> A full-stack web app to run a small intercity transport operation on *chivas*, the traditional Colombian buses: manage the fleet, schedule trips without double-booking a vehicle, and sell and cancel tickets.
 
-## Vista previa
+## Why it matters
 
-<img src="./src/public/images/preview.png">
+Selling a seat is the easy part. The hard part of a transport operation is keeping the schedule consistent: one bus cannot be on two roads at once, and when a vehicle leaves the fleet, the passengers who already bought tickets still expect to travel. This project puts those rules in the server, not in the operator's memory.
 
-## Funcionalidades
+| At a glance | |
+|---|---|
+| **Type** | Course project, Requirements Engineering, Universidad Nacional de Colombia |
+| **Architecture** | Server-rendered Node.js app with a relational database |
+| **Core logic** | Availability checking and automatic bus reassignment |
+| **Interface** | Spanish, responsive grid built with Tailwind CSS |
 
-| Rol | Funcionalidad | Descripción |
-|---|---|---|
-| Administrador | Administrar viajes | Crear, editar y eliminar viajes (origen, destino, fecha, hora, duración, precio). |
-| Administrador | Administrar chivas | Crear, editar y eliminar chivas (matrícula, capacidad, conductor, estado). |
-| Usuario | Consultar viajes disponibles | Ver el detalle de cada viaje y comprar tiquetes. |
-| Usuario | Cancelación y devolución | Cancelar tiquetes comprados con reembolso automático del valor. |
-| Usuario | Administrar perfil | Editar nombre, correo electrónico y contraseña. |
+## Preview
 
-## Construido con
+**Browse available trips**
 
-* [Node.js](https://nodejs.org/) — Backend de JavaScript
-* [EJS](https://ejs.co/) — Motor de plantillas
-* [Tailwind CSS](https://tailwindcss.com/) — Framework de diseño CSS
-* [MySQL](https://www.mysql.com/) — Sistema de gestión de bases de datos
+![Grid of available trips](./src/public/images/preview.png)
 
-## Comenzando
+**Trip detail and purchase**
 
-### Prerrequisitos
+![Trip detail with ticket purchase form](./src/public/images/preview4.png)
 
-* [npm](https://www.npmjs.com/) — Gestor de paquetes de Node.js
-* [MySQL](https://www.mysql.com/) — Sistema de gestión de bases de datos
+**Trip administration**
 
-### Instalación
+![Table of trips for the administrator](./src/public/images/preview2.png)
 
-1. Clona este repositorio:
+**Passenger profile**
 
-   ```bash
-   git clone https://github.com/maalvarezmu/chivas-ticket-booking-system.git
-   ```
+![Profile edit form](./src/public/images/preview3.png)
 
-2. Crea el archivo `.env` en la raíz del proyecto:
+## Features
 
-   ```bash
-   DB_HOST=el_host_de_tu_servidor_mysql
-   DB_USER=tu_usuario
-   DB_PASSWORD=tu_contraseña
-   DB_PORT=el_puerto_de_tu_servidor_mysql
-   DB_DATABASE=tu_base_de_datos
-   ```
+### Administrator
+- Create, edit and delete **trips**: origin, destination, date, departure time, duration and price.
+- Create, edit and delete **chivas**: plate, capacity, driver and status (available or not).
+- Get immediate feedback when the selected bus is busy, keeping the data already typed.
 
-3. Crea la base de datos ejecutando el script incluido en `database/db.sql`.
+### Passenger
+- Browse trips that still have seats.
+- Buy one or several tickets; repeat purchases add to the same booking.
+- Cancel all or part of a booking and release those seats.
+- Update name, email and password.
 
-4. Instala las dependencias:
+## How scheduling works
 
-   ```bash
-   npm install
-   ```
+A trip keeps its bus busy from departure until **arrival plus a 24-hour buffer**. A new trip is accepted only if the bus is marked as available and that window does not overlap any of its other trips.
 
-5. Construye los estilos de Tailwind CSS:
+When a bus is deleted, or its capacity or status changes, the app tries to move each of its trips to another bus:
 
-   ```bash
-   npm run build
-   ```
+```mermaid
+flowchart TD
+    A[Bus removed or modified] --> B{Does it have trips?}
+    B -- No --> Z[Apply the change]
+    B -- Yes --> C{For each trip: is there another free bus<br/>with the same capacity?}
+    C -- Yes --> D[Reassign the trip<br/>passengers keep their tickets]
+    C -- No --> E[Cancel the trip and its tickets]
+    D --> Z
+    E --> Z
+```
 
-6. Levanta el servidor local:
+### Design decisions
+- **Matching capacity on reassignment** guarantees that every ticket already sold still has a seat.
+- **Seats initialized from the bus capacity**, then adjusted on each purchase and cancellation.
+- **Referential integrity in the database**: deleting a trip cascades to its tickets and assignments.
+- **Clear separation of concerns**: routes, controllers and EJS views in their own folders.
 
-   ```bash
-   npm run dev:server
-   ```
+## Data model
 
-7. Abre `http://localhost:3000` en tu navegador.
+```mermaid
+erDiagram
+    CHIVAS ||--o{ VIAJES : operates
+    VIAJES ||--o{ TIQUETES : sells
+    USUARIOS ||--o{ TIQUETES : buys
+    CHIVAS {
+        int id
+        string matricula
+        int capacidad
+        string estado
+        string conductor
+    }
+    VIAJES {
+        int id
+        date fecha
+        time hora
+        string origen
+        string destino
+        int duracion
+        float precio
+        int tiquetes_disponibles
+    }
+    TIQUETES {
+        int id
+        int cantidad
+    }
+    USUARIOS {
+        int id
+        string nombre
+        string email
+    }
+```
 
-## Más vistas previas
+## Tech stack
 
-<img src="./src/public/images/preview2.png">
-<hr>
-<img src="./src/public/images/preview4.png">
+| Layer | Technology |
+|---|---|
+| Server | Node.js, Express |
+| Views | EJS, Tailwind CSS |
+| Data | MySQL |
+| Tooling | Nodemon, PostCSS, dotenv, Morgan |
 
-## Contribuyendo 
+## Getting started
 
-Aprecio cualquier sugerencia para mejorar el contenido de este proyecto. Si deseas contribuir, por favor crea un "issue" en el repositorio o contáctame directamente. Valoraré tus aportes para mejorar este repositorio.
+### Prerequisites
+- Node.js and npm
+- A MySQL server
 
-## Licencia 
+### Installation
 
-Los códigos incluidos en este proyecto están bajo la Licencia MIT. Para obtener más información, consulta el archivo [LICENSE](LICENSE) en la raíz del repositorio.
+```bash
+git clone https://github.com/maalvarezmu/chivas-ticket-booking-system.git
+cd chivas-ticket-booking-system
+npm install
+cp .env.example .env   # fill in your MySQL credentials
+```
 
-## Créditos a Pexels
+Create the database with `database/db.sql`, replacing `tu_base_de_datos` with the value of `DB_DATABASE`. The script includes sample buses, trips and a demo user.
 
-Las imágenes utilizadas en este proyecto han sido obtenidas de Pexels.com, un sitio web que ofrece fotos de alta calidad de dominio público sin restricciones de licencia. Aunque no es necesario dar atribución en muchos casos, quiero reconocer y agradecer a la comunidad de Pexels por proporcionar recursos visuales gratuitos.
+### Run
 
-Para obtener más información sobre la licencia de las imágenes específicas utilizadas en este proyecto, consulta las políticas de licencia en el sitio web de Pexels: [Pexels License](https://www.pexels.com/license/).
+```bash
+npm run build        # compile Tailwind CSS
+npm run dev:server   # http://localhost:3000
+```
+
+## Project structure
+
+```text
+database/db.sql        Schema and sample data
+src/app.js             Express setup
+src/routes/            URL to controller mapping
+src/controllers/       Booking and scheduling logic
+src/views/             EJS templates
+src/public/            Styles and images
+```
+
+## Context and credits
+
+Built for the Requirements Engineering course. Images from [Pexels](https://www.pexels.com/license/).
+
+## License
+
+Released under the MIT License. See [LICENSE](LICENSE).
