@@ -1,9 +1,10 @@
 {
-  "name": "chivas",
+  "name": "chivas-ticket-booking-system",
   "version": "1.0.0",
-  "description": "proyecto para ingenieria de requisitos",
-  "main": "index.js",
+  "description": "Intercity bus ticket booking app with fleet management and conflict-free trip scheduling",
+  "main": "src/app.js",
   "scripts": {
+    "start": "node src/app.js",
     "dev": "tailwindcss -i ./src/public/styles/input.css -o ./src/public/styles/output.css -w",
     "build": "tailwindcss -i ./src/public/styles/input.css -o ./src/public/styles/output.css --minify",
     "dev:server": "nodemon ./src/app.js"
@@ -11,7 +12,7 @@
   "keywords": [
     "chivas"
   ],
-  "author": "",
+  "author": "Mateo Álvarez Murillo <maalvarezmu@unal.edu.co>",
   "license": "MIT",
   "devDependencies": {
     "autoprefixer": "^10.4.19",

@@ -1,0 +1,2 @@
+# EJS views are HTML templates; count the app as JavaScript in the language bar
+*.ejs linguist-detectable=false
